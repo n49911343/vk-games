@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NEON TUNNEL 360</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <div class="hud" id="hud" style="display:none;">
+    <div class="hud-center">
+      <div class="hud-bar">
+        <span>SCORE: <strong id="score-val">0</strong></span>
+        <span class="hud-time">⏱ <strong id="time-val">0:00 / 1:30</strong></span>
+        <span class="hud-total-time" title="Total Time">🕒 <strong id="total-time-val">0:00</strong></span>
+        <span class="hud-stars">★ <strong id="stars-val">0</strong></span>
+        <span class="hud-armor">🛡 <strong id="armor-val">0</strong></span>
+        <span class="hud-mult" id="combo-val">1x</span>
+        <span class="hud-lvl" id="lvl-val">LVL 1</span>
+      </div>
+      <div class="lvl-track"><div class="lvl-fill" id="lvl-bar"></div></div>
+    </div>
+    <div class="hud-right">
+      <div class="power-badges">
+        <div class="p-badge shield" id="badge-shield" style="display:none;">🛡</div>
+        <div class="p-badge magnet" id="badge-magnet" style="display:none;">🧲 <span id="magnet-t">8</span>s</div>
+        <div class="p-badge slow" id="badge-slow" style="display:none;">⏳ <span id="slow-t">6</span>s</div>
+      </div>
+      <button class="mute-btn" id="btn-pause" title="Pause">⏸</button>
+      <button class="mute-btn" id="btn-mute" title="Sound">🔊</button>
+    </div>
+  </div>
+
+  <div class="speed-banner" id="speed-banner" style="display:none;">⚡ SPEED UP!</div>
+
+  <!-- Стартовый экран -->
+  <div class="overlay" id="start-screen">
+    <div class="card">
+      <div class="tag">360° SPACE ARCADE</div>
+      <h1>NEON TUNNEL</h1>
+      <p class="hint">← → / A D / HOLD LEFT-RIGHT</p>
+      <p class="sub-hint">Survive 4 Sectors to unlock 5 Ships &amp; Endless Mode!</p>
+      <button class="btn-play" id="btn-play">▶ PLAY</button>
+      <button class="btn-lb" id="btn-lb-start" style="display:none;">🏆 LEADERBOARD</button>
+    </div>
+  </div>
+
+  <!-- Экран прохождения уровня (новый корабль + слот рекламы) -->
+  <div class="overlay" id="levelup-screen" style="display:none;">
+    <div class="card card-gold">
+      <div class="tag gold">LEVEL COMPLETE!</div>
+      <h2 id="lvlup-title">LEVEL 2</h2>
+      <p class="unlock-text" id="lvlup-ship">🚀 NEW SHIP UNLOCKED!</p>
+      <img id="lvlup-preview" class="ship-preview" alt="New Ship" />
+      <button class="btn-play" id="btn-next-level">▶ NEXT LEVEL</button>
+    </div>
+  </div>
+
+  <!-- Экран паузы -->
+  <div class="overlay" id="pause-screen" style="display:none;">
+    <div class="card">
+      <div class="tag">PAUSED</div>
+      <h2>GAME PAUSED</h2>
+      <p class="best-line">TIME: <span id="pause-time">0:00</span> • ★ <span id="pause-stars">0</span></p>
+      <button class="btn-play" id="btn-resume">▶ RESUME</button>
+      <button class="btn-revive" id="btn-pause-restart">↻ RESTART</button>
+    </div>
+  </div>
+
+  <!-- Экран проигрыша -->
+  <div class="overlay" id="gameover-screen" style="display:none;">
+    <div class="card">
+      <div class="tag danger">CRASH!</div>
+      <h2 id="final-score">0</h2>
+      <p class="best-line" id="final-stars-bonus">★ 0 × 100 = +0</p>
+      <p class="best-line">TIME: <span id="final-time">0:00</span> • BEST: <span id="final-best">0</span></p>
+      <button class="btn-revive" id="btn-revive">⚡ REVIVE (AD)</button>
+      <button class="btn-play" id="btn-retry">↻ PLAY AGAIN</button>
+      <button class="btn-lb" id="btn-lb-over" style="display:none;">🏆 LEADERBOARD</button>
+    </div>
+  </div>
+
+  <!-- Таблица лидеров Playgama -->
+  <div class="overlay" id="lb-screen" style="display:none;">
+    <div class="card card-lb">
+      <div class="tag">PLAYGAMA RANKING</div>
+      <h2 id="lb-title">TOP PILOTS</h2>
+      <div class="lb-tabs" id="lb-tabs">
+        <button class="lb-tab active" data-period="permanent">ALL TIME</button>
+        <button class="lb-tab" data-period="daily">DAILY</button>
+        <button class="lb-tab" data-period="weekly">WEEKLY</button>
+      </div>
+      <div class="lb-list" id="lb-list"></div>
+      <button class="btn-play" id="btn-lb-close">CLOSE</button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js"></script>
+  <script src="three.min.js"></script>
+  <script src="ship_sprite.js"></script>
+  <script src="new_sprites.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
